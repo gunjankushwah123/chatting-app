@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatio - Realtime Ping</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Username Modal Overlay -->
+    <div id="username-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <h2>Welcome to Chatio</h2>
+            <p>Enter a unique username to get started</p>
+            <form id="username-form">
+                <input type="text" id="username-input" placeholder="e.g. CoolUser_42" autocomplete="off" required>
+                <div id="username-error" class="error-msg"></div>
+                <button type="submit" class="btn-primary">Connect</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat Application Area -->
+    <div id="app-container" class="app-container hidden">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>Chats</h2>
+                <div class="current-user-info">
+                    <button id="theme-toggle-btn" class="btn-icon" title="Toggle Theme" style="margin-right: 8px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                    <span class="status-indicator online"></span>
+                    <span id="display-username">Username</span>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="user-search" placeholder="Search users...">
+                <div id="search-results" class="search-results hidden"></div>
+            </div>
+
+            <div class="friends-list" id="friends-list">
+                <!-- Dynamically populated friend list items go here -->
+                <div class="empty-state">Search for users to start chatting</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Window -->
+        <main class="chat-window glass-panel">
+            <header class="chat-header">
+                <div id="chat-header-info" class="hidden">
+                    <span class="status-indicator online"></span>
+                    <h3 id="chat-partner-name">Partner Name</h3>
+                </div>
+                <div id="no-chat-selected" class="header-empty">
+                    Select a user to chat
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <!-- Messages will appear here -->
+                <div class="empty-chat-state">No messages yet. Send a 'Hi!'</div>
+            </div>
+
+            <footer class="chat-input-area hidden" id="chat-input-area">
+                <form id="chat-form">
+                    <button type="button" class="btn-icon" id="emoji-btn" title="Emoji (Random Option)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                    </button>
+                    <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                    <button type="submit" class="btn-icon send-btn" title="Send">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Notification Sound Element -->
+    <audio id="notification-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
